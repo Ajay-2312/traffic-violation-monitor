@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Traffic Monitor</title>
+  <link rel="stylesheet" href="/assets/monitor.css">
+  <script defer src="/assets/config.js"></script>
+  <script defer src="/assets/monitor.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="signal-mark" aria-hidden="true"><i></i><i></i><i></i></span><h1>Traffic Monitor</h1></div>
+    <button id="access-key" type="button" hidden>Set access key</button>
+  </header>
+  <main>
+    <div class="controls">
+      <label>Video source
+        <select id="source"><option value="">Choose a source</option></select>
+      </label>
+      <label class="file-control" id="file-control" hidden>Video file
+        <input id="file" type="file" accept=".mp4,.mov,.avi,.mkv,.webm">
+      </label>
+      <button type="button" id="load" class="primary">Load preview</button>
+      <span id="message" role="status"></span>
+    </div>
+    <div class="grid">
+      <section class="panel" aria-labelledby="preview-title">
+        <div class="panel-header"><h2 id="preview-title">Video preview</h2><span id="run-status" class="status">No source</span></div>
+        <div class="calibration-controls">
+          <label>Crossing direction
+            <select id="direction">
+              <option value="bottom-to-top">Bottom to top</option>
+              <option value="top-to-bottom">Top to bottom</option>
+              <option value="left-to-right">Left to right</option>
+              <option value="right-to-left">Right to left</option>
+            </select>
+          </label>
+          <div class="mode" aria-label="Calibration tool">
+            <button id="line-tool" type="button" aria-pressed="true">Stop line</button>
+            <button id="signal-tool" type="button" aria-pressed="false">Signal box</button>
+            <button id="entry-tool" type="button" aria-pressed="false">Speed entry</button>
+            <button id="exit-tool" type="button" aria-pressed="false">Speed exit</button>
+            <button id="zone-tool" type="button" aria-pressed="false">Restricted zone</button>
+          </div>
+          <div class="actions">
+            <button id="stop" type="button" disabled>Stop</button>
+            <button id="start" class="primary" type="button" disabled>Start detection</button>
+          </div>
+          <p id="instruction">Drag the two handles to place the stop line.</p>
+          <div class="rule-settings">
+            <label class="check"><input id="speed-enabled" type="checkbox"> Check speeding</label>
+            <label>Distance (m)<input id="distance" type="number" min="0.1" max="1000" step="0.1" disabled></label>
+            <label>Speed limit (km/h)<input id="limit" type="number" min="1" max="300" step="1" disabled></label>
+            <label class="check"><input id="zone-enabled" type="checkbox"> Check restricted zone</label>
+          </div>
+        </div>
+        <div class="frame">
+          <span id="placeholder">Load a video or connect a camera to begin.</span>
+          <img id="preview" alt="Traffic monitoring preview" hidden>
+          <canvas id="calibration" aria-label="Stop line and signal calibration" hidden></canvas>
+        </div>
+      </section>
+      <section class="panel history" aria-labelledby="history-title">
+        <div class="panel-header"><h2 id="history-title">Violation history</h2></div>
+        <div class="history-content">
+          <label>Detection run
+            <select id="run-history"><option value="">Current run</option></select>
+          </label>
+          <ul id="events"></ul>
+          <p id="empty">No violations recorded.</p>
+          <button id="older" type="button" hidden>Load older events</button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <dialog id="evidence-dialog">
+    <div class="panel-header"><h2 id="evidence-title">Violation evidence</h2><form method="dialog"><button>Close</button></form></div>
+    <img id="evidence" alt="Annotated frame at the time of the violation">
+  </dialog>
+  <video id="webcam" muted playsinline hidden></video>
+</body>
+</html>

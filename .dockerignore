@@ -1,0 +1,12 @@
+.git
+.venv
+data
+__pycache__
+**/__pycache__
+.env
+.env.*
+frontend/dist
+dataset
+templates
+*.pt
+*.onnx

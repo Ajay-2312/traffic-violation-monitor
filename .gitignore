@@ -1,0 +1,11 @@
+/.venv/
+/data/
+/frontend/dist/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+*.pt
+*.onnx
+/dataset/videos/
